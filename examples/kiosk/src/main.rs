@@ -6,7 +6,7 @@ use iced::{Center, Element, Fill, Subscription, Task, Theme};
 pub fn main() -> iced::Result {
     iced::application(Kiosk::new, Kiosk::update, Kiosk::view)
         .subscription(Kiosk::subscription)
-        .theme(|_| Theme::Dark)
+        .theme(Theme::Dark)
         .window(window::Settings {
             fullscreen: true,
             decorations: false,
@@ -16,12 +16,23 @@ pub fn main() -> iced::Result {
         .run()
 }
 
-#[derive(Debug, Default)]
+#[derive(Debug)]
 struct Kiosk {
     frames: u64,
     last_frame: Option<iced::time::Instant>,
     fps: f32,
     mode: window::Mode,
+}
+
+impl Default for Kiosk {
+    fn default() -> Self {
+        Self {
+            frames: 0,
+            last_frame: None,
+            fps: 0.0,
+            mode: window::Mode::Windowed,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -75,15 +86,16 @@ impl Kiosk {
         use keyboard::key;
 
         let frames = window::frames().map(Message::Frame);
+        let mode = self.mode;
 
-        let keys = keyboard::listen().filter_map(|event| match event {
+        let keys = keyboard::listen().filter_map(move |event| match event {
             keyboard::Event::KeyPressed {
                 key: keyboard::Key::Named(key),
                 modifiers,
                 ..
             } => match (key, modifiers) {
                 (key::Named::Escape, _) => Some(Message::Exit),
-                (key::Named::F11, _) => Some(Message::SetMode(match self.mode {
+                (key::Named::F11, _) => Some(Message::SetMode(match mode {
                     window::Mode::Fullscreen => window::Mode::Windowed,
                     _ => window::Mode::Fullscreen,
                 })),
