@@ -6,11 +6,11 @@ jobs:
     env:
       RUSTFLAGS: --cfg=web_sys_unstable_apis
     steps:
-    - uses: hecrj/setup-rust-action@v2
+    - uses: hecrj/setup-rust-action@110f36749599534ca96628b82f52ae67e5d95a3c
       with:
         rust-version: stable
         targets: wasm32-unknown-unknown
-    - uses: actions/checkout@master
+    - uses: actions/checkout@61b9e3751b92087fd0b06925ba6dd6314e06f089
     - name: Run checks
       run: cargo check --package iced --target wasm32-unknown-unknown
     - name: Check compilation of `tour` example
@@ -21,7 +21,7 @@ jobs:
   widget:
     runs-on: ubuntu-latest
     steps:
-    - uses: hecrj/setup-rust-action@v2
-    - uses: actions/checkout@master
+    - uses: hecrj/setup-rust-action@110f36749599534ca96628b82f52ae67e5d95a3c
+    - uses: actions/checkout@61b9e3751b92087fd0b06925ba6dd6314e06f089
     - name: Check standalone `iced_widget` crate
       run: cargo check --package iced_widget --features image,svg,canvas
